@@ -1,0 +1,4 @@
+.tmp_import/
+.DS_Store
+Thumbs.db
+*.tmp

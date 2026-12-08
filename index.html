@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Awesome Framework Gallery — 论文框架图交互画廊</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Mobile backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Left Category Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="目录导航">
+      <div class="sidebar-header">
+        <a class="brand" href="#cat=ALL" id="brandHome">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          </span>
+          <div class="brand-text">
+            <span class="brand-title">Framework Gallery</span>
+            <span class="brand-sub">科研论文框架图鉴</span>
+          </div>
+        </a>
+        <button class="icon-btn mobile-only" id="closeSidebarBtn" title="关闭目录" aria-label="关闭目录">✕</button>
+      </div>
+
+      <div class="sidebar-scroll">
+        <div class="nav-group">
+          <div class="nav-group-label">总览</div>
+          <button class="nav-item active" data-cat="ALL">
+            <span class="nav-icon"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+            <span class="nav-label">全部框架图</span>
+            <span class="nav-count" id="countAll">0</span>
+          </button>
+          <button class="nav-item" data-cat="FAVORITES">
+            <span class="nav-icon"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+            <span class="nav-label">我的收藏</span>
+            <span class="nav-count" id="countFav">0</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">研究方向目录</div>
+          <nav class="nav-list" id="categoryNav"></nav>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">实验图表与结构图</div>
+          <nav class="nav-list" id="chartNav"></nav>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">辅助资源</div>
+          <button class="nav-item" data-cat="TOOLS">
+            <span class="nav-icon"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="13.5" cy="6.5" r="1.2"/><circle cx="17.5" cy="10.5" r="1.2"/><circle cx="8.5" cy="7.5" r="1.2"/><circle cx="6.5" cy="12.5" r="1.2"/><path d="M12 2a10 10 0 0 0 0 20c1.4 0 2.2-.9 2.2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3a1.6 1.6 0 0 1 1.6-1.6h1.9A5.3 5.3 0 0 0 22 10.5C22 5.8 17.5 2 12 2z"/></svg></span>
+            <span class="nav-label">配色与图标工具</span>
+            <span class="nav-count" id="countTools">0</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="repo-links">
+          <a class="repo-link" href="https://github.com/291618472/awesome-framework-gallery" target="_blank" rel="noopener">
+            <span>Awesome Gallery</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="repo-link" href="https://scifig.org/zh/gallery" target="_blank" rel="noopener">
+            <span>SciFig 顶会画廊</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div class="sidebar-stats" id="sidebarStats"></div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-only" id="openSidebarBtn" title="打开目录" aria-label="打开目录">☰</button>
+          <div class="heading-block">
+            <h1 class="page-title" id="pageTitle">全部框架图</h1>
+            <span class="page-meta" id="pageMeta"></span>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">
+              <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
+            </span>
+            <input type="search" id="searchInput" placeholder="搜索论文、会议、作者… ( / )" autocomplete="off" />
+            <button class="clear-btn hidden" id="clearSearchBtn" title="清空搜索" aria-label="清空搜索">✕</button>
+          </div>
+
+          <select class="control-select" id="sourceFilter" title="按图库来源或论文荣誉筛选" aria-label="按来源筛选">
+            <option value="all">全部来源</option>
+          </select>
+
+          <select class="control-select" id="patternFilter" title="按图示类型筛选" aria-label="按图示类型筛选">
+            <option value="">全部图示类型</option>
+          </select>
+
+          <select class="control-select" id="venueFilter" title="按会议/期刊筛选" aria-label="按会议或期刊筛选">
+            <option value="">全部会议/期刊</option>
+          </select>
+
+          <button class="chip-toggle" id="codeOnlyBtn" aria-pressed="false" title="仅显示含开源代码的论文">
+            <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <span>仅看有代码</span>
+          </button>
+
+          <div class="segmented" id="modeSegment" role="group" aria-label="视图维度">
+            <button class="seg-btn active" data-mode="papers" title="按论文展示">论文</button>
+            <button class="seg-btn" data-mode="figures" title="展开每张独立框架图">单图</button>
+          </div>
+
+          <div class="segmented desktop-only" id="colsSegment" role="group" aria-label="每行列数">
+            <button class="seg-btn" data-cols="3" title="一排 3 张">3列</button>
+            <button class="seg-btn active" data-cols="4" title="一排 4 张 (默认)">4列</button>
+            <button class="seg-btn" data-cols="5" title="一排 5 张">5列</button>
+          </div>
+
+          <button class="icon-btn" id="themeToggleBtn" title="切换浅色 / 深色主题" aria-label="切换主题">🌙</button>
+        </div>
+      </header>
+
+      <!-- Quick Category Strip on Home for instant jumping -->
+      <div class="category-strip" id="categoryStrip" aria-label="快捷目录切换"></div>
+
+      <main class="content-area" id="contentArea">
+        <section class="gallery-grid cols-4" id="galleryGrid" aria-live="polite"></section>
+        <div class="load-more-bar hidden" id="loadMoreBar">
+          <span class="load-more-text" id="loadMoreText"></span>
+          <button class="btn btn-sm" id="loadMoreBtn" type="button">加载更多</button>
+        </div>
+        <div id="scrollSentinel" aria-hidden="true"></div>
+        <section class="tools-section hidden" id="toolsSection"></section>
+        <div class="empty-state hidden" id="emptyState">
+          <div class="empty-icon">🖼️</div>
+          <h2 class="empty-title" id="emptyTitle">没有找到匹配的框架图</h2>
+          <p class="empty-desc" id="emptyDesc">试试调整搜索关键词或清空筛选条件。</p>
+          <button class="btn btn-primary" id="resetFiltersBtn">重置所有筛选</button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Interactive Figure & Paper Detail Modal -->
+  <div class="modal-overlay hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-badges" id="modalBadges"></div>
+        <div class="modal-header-actions">
+          <div class="modal-nav-group">
+            <button class="btn btn-ghost btn-sm" id="modalPrevBtn" title="上一项 (←)" aria-label="上一项">‹ 上一项</button>
+            <button class="btn btn-ghost btn-sm" id="modalNextBtn" title="下一项 (→)" aria-label="下一项">下一项 ›</button>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="modalFavBtn" title="收藏 / 取消收藏">☆ 收藏</button>
+          <button class="icon-btn" id="modalCloseBtn" title="关闭 (Esc)" aria-label="关闭弹窗">✕</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <!-- Left / Top Interactive Image Stage -->
+        <div class="viewer-column">
+          <div class="viewer-toolbar">
+            <div class="viewer-zoom-group">
+              <button class="tool-btn" id="zoomOutBtn" title="缩小 (-)">－</button>
+              <span class="zoom-label" id="zoomLabel">适应</span>
+              <button class="tool-btn" id="zoomInBtn" title="放大 (+)">＋</button>
+              <button class="tool-btn" id="zoomResetBtn" title="重置缩放 (0)">重置</button>
+              <button class="tool-btn" id="zoomActualBtn" title="原始 1:1 尺寸">1:1</button>
+            </div>
+            <div class="viewer-img-meta" id="viewerImgMeta"></div>
+          </div>
+
+          <div class="viewer-stage" id="viewerStage" title="滚轮缩放 · 拖动平移 · 双击切换放大">
+            <img id="modalImage" src="" alt="" draggable="false" />
+          </div>
+
+          <div class="viewer-thumbs hidden" id="viewerThumbs"></div>
+        </div>
+
+        <!-- Right / Bottom Paper Info & Actions -->
+        <div class="info-column">
+          <h2 class="modal-title" id="modalTitle"></h2>
+
+          <div class="modal-actions" id="modalActions"></div>
+
+          <div class="info-section hidden" id="modalPaletteWrap">
+            <div class="info-label">主图配色 Palette（点击复制色值）</div>
+            <div class="palette-row" id="modalPalette"></div>
+          </div>
+
+          <div class="info-section hidden" id="modalDesignNotesWrap">
+            <div class="info-label">画法解读与可迁移技巧</div>
+            <div class="design-note-card" id="modalDesignNotes"></div>
+          </div>
+
+          <div class="info-section" id="modalAuthorsWrap">
+            <div class="info-label">作者 Authors</div>
+            <p class="info-authors" id="modalAuthors"></p>
+          </div>
+
+          <div class="info-section info-abstract-wrap" id="modalAbstractWrap">
+            <div class="info-label">摘要 Abstract</div>
+            <p class="info-abstract" id="modalAbstract"></p>
+          </div>
+
+          <div class="modal-shortcuts">
+            <span><kbd>←</kbd> <kbd>→</kbd> 切换</span>
+            <span><kbd>滚轮</kbd> 缩放</span>
+            <span><kbd>双击</kbd> 放大</span>
+            <span><kbd>Esc</kbd> 关闭</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to top & Toast -->
+  <button class="back-to-top hidden" id="backToTopBtn" title="回到顶部" aria-label="回到顶部">↑</button>
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
